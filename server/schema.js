@@ -61,19 +61,41 @@ const STATEMENTS = [
    )`,
 ];
 
+// Postgres raises these codes when an object already exists (e.g. two function
+// instances racing on first request). The schema is idempotent by design, so
+// they mean "already done", not "failed".
+const BENIGN_CODES = new Set([
+  '42P07', // duplicate_table
+  '42710', // duplicate_object
+  '42P16', // invalid_table_definition (index exists)
+  '23505', // unique_violation (seed row already present)
+]);
+
 export function ensureSchema() {
   if (!hasDb()) return Promise.resolve(false);
   if (ready) return ready;
-  ready = (async () => {
+
+  // Hold the in-flight promise explicitly. Two concurrent callers must share
+  // one migration; re-entering DDL while a sibling is mid-statement produces
+  // spurious "already exists" failures that would otherwise surface as 500s.
+  const run = (async () => {
     for (const statement of STATEMENTS) {
-      await db().query(statement);
+      try {
+        await db().query(statement);
+      } catch (err) {
+        if (!BENIGN_CODES.has(err?.code)) throw err;
+      }
     }
     return true;
   })().catch((err) => {
+    // Allow a later request to retry; a transient failure should not brick the
+    // instance for its whole lifetime.
     ready = null;
     throw err;
   });
-  return ready;
+
+  ready = run;
+  return run;
 }
 
 export async function seedDemoUser(hash) {
@@ -82,9 +104,13 @@ export async function seedDemoUser(hash) {
   if (rows.length) return;
   const passwordHash = hash ? hash('password123') : null;
   if (!passwordHash) return;
-  await db().query(
-    `INSERT INTO users (username, username_lc, password_hash, display_name)
-     VALUES ('demo', 'demo', $1, 'Demo User') ON CONFLICT (username_lc) DO NOTHING`,
-    [passwordHash]
-  );
+  try {
+    await db().query(
+      `INSERT INTO users (username, username_lc, password_hash, display_name)
+       VALUES ('demo', 'demo', $1, 'Demo User') ON CONFLICT (username_lc) DO NOTHING`,
+      [passwordHash]
+    );
+  } catch (err) {
+    if (!BENIGN_CODES.has(err?.code)) throw err;
+  }
 }

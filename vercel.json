@@ -1,9 +1,8 @@
 {
   "version": 2,
-  "buildCommand": "npm run build",
+  "buildCommand": "node fetch-src.cjs && npm run build",
   "outputDirectory": "dist",
   "functions": {
-    "api/index.js": { "memory": 512 },
-    "api/io.js": { "memory": 512 }
+    "api/[...all].js": { "memory": 512 }
   }
 }

@@ -11,10 +11,11 @@ import { db, hasDb } from './db.js';
 let io = null;
 let initialised = false;
 
-// Vercel maps api/io.js to /api/io, and Socket.IO appends /socket.io to that,
-// so the wire path must be /api/io/socket.io. Getting this wrong makes every
-// handshake fail with a generic "websocket error" and no server-side log.
+// Vercel maps a file at api/io.js to /api/io, and Socket.IO appends /socket.io,
+// so the wire path is /api/io/socket.io. The function entry normalises the
+// stripped form (/io/socket.io) before Socket.IO inspects the request.
 export const IO_PATH = '/api/io/socket.io';
+export const IO_BARE_PATH = '/io/socket.io';
 
 export function getIO() {
   if (io) return io;

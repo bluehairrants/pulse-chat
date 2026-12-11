@@ -15,6 +15,15 @@ import { hasRedis, transportMode } from './bus.js';
 
 const app = express();
 app.disable('x-powered-by');
+
+// Vercel may hand a catch-all function either the full path (/api/health) or the
+// path with the mount prefix stripped (/health), and the behaviour is not
+// contractual. Normalise here so every route below is defined once, as /api/*.
+app.use((req, res, next) => {
+  if (req.url && !req.url.startsWith('/api')) req.url = `/api${req.url}`;
+  next();
+});
+
 app.use(express.json({ limit: '1mb' }));
 
 const MAX_UPLOAD_BYTES = 8 * 1024 * 1024; // 8 MB keeps free-tier Blob usage sane.
@@ -595,6 +604,7 @@ app.use((req, res) => {
 });
 
 app.use((err, req, res, next) => {
+  if (res.headersSent) return next(err);
   console.error('api_error', err?.message);
   if (err?.code === 'DB_MISSING' || /database_not_configured/.test(err?.message || '')) {
     return res.status(503).json({
