@@ -14,7 +14,7 @@ const crypto = require('node:crypto');
 const https = require('node:https');
 
 const REPO = process.env.PULSE_REPO || 'bluehairrants/pulse-chat';
-const COMMIT = process.env.PULSE_COMMIT || 'ba01d7e';
+const COMMIT = process.env.PULSE_COMMIT || '249809a';
 
 // SHA-256 over the sorted "path<space>git-blob-sha1\n" listing of the commit's
 // tree, excluding the files this deployment transmits itself.
