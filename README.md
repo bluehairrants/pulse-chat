@@ -11,16 +11,24 @@ not present here and was never pushed to GitHub:
 - No stashes, no dangling commits, no other branches, no archives elsewhere on disk.
 
 So there was nothing to deploy, and rebuilding the app was explicitly out of scope.
-What *is* done, and really verified against the live Vercel API:
+What *is* done, and really verified against the live Vercel API and the live URL:
 
 - Vercel project `pulse-chat` (`prj_ir7tQmTWdyRxdAKqFsht321hPRu8`, team
   `bluehairrants-9706`, Hobby plan, Region `iad1`, **Fluid compute on**).
-- Production deployment `dpl_7tDGvMCFo9rPyXeexVNhMiAzvHrZ` — state `READY`,
-  promoted to production, with one Node.js function built at `/api/health`.
+- Current production deployment `dpl_2MHQDQGyMv3jS92yApuLhrjuXrkn` — `READY`,
+  `PROMOTED`, function timeout 300s, one Node.js function at `/api/health`.
+- Public URL: <https://pulse-chat-pink.vercel.app> (verified serving HTML and
+  JSON). The automatic alias `pulse-chat-bluehairrants-9706.vercel.app` is behind
+  Vercel SSO for this account and must **not** be shared publicly.
 - `JWT_SECRET` stored as a Vercel **sensitive** env var on production, preview,
   and development; the deployment env list confirms it is injected (value never
   retrievable in plaintext through the API).
 - `/api/health` reports which durable services are configured (presence only).
+  Last checked: `ok:true`, `jwt:true`, `postgres/redis/blob:false`.
+
+Note: the function config deliberately has **no `maxDuration` cap**. A 10s cap
+would terminate WebSocket connections, which Vercel pins to long-lived Fluid
+function instances (300s default).
 
 ## What the production target still requires
 
