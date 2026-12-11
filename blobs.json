@@ -3,8 +3,8 @@
   ".gitignore": "0de0cb465e20169cf424d48395ba434b2863ef9c",
   "DEPLOY.md": "e0347b25a04abc0bc03f7f598c653abfbb66669d",
   "README.md": "d176ee8c4bef92b0c2981bd92b18e7642fd0bcfb",
-  "api/[...all].js": "acef739032cc5065685e414b092032b8bc4e7b05",
-  "blobs.json": "fd50b98d15c0bdc46c007c3e75ea6af59ba0a903",
+  "api/index.js": "02a445014a712c5b8bf387fe50709180ce582727",
+  "blobs.json": "1d85f09447a4ea2447dc62fa5869125a60576a20",
   "client/index.html": "b2606b3ca7b748f9e8f8c9302ea443186f235e12",
   "client/src/App.jsx": "63ad2e8714a299ba2497c88f326223685e6547e9",
   "client/src/CallOverlay.jsx": "c81f35ac61e5a07480884571340cc3c12737be9c",
@@ -19,7 +19,7 @@
   "client/src/useSocket.js": "8ccb54925ac91b3452076b26ee4c45276ea9cad1",
   "client/src/useVoiceRecorder.js": "276d9a23a4890b6550e1a559d45e39e6dfa49b21",
   "dev-server.js": "6c0462ae342ab13ce8420c04cbfd9b6bd792fcf9",
-  "fetch-src.cjs": "d44322e944588743007af0a32916916b9af134a7",
+  "fetch-src.cjs": "6305d6b8aaa542e4066683233fb244fc976371c7",
   "package-lock.json": "348b02fb9d2b1385a6b7500e66bf22ff54cd4b79",
   "package.json": "df7c63a39de54508da5ea7570e5069cc5f543e27",
   "server/app.js": "6cf6c2a99054f1144f627bf591d5e8923a453f5c",
@@ -29,6 +29,6 @@
   "server/io.js": "f8134b988405a9a9daeb07eb81014fc7f07fe4f3",
   "server/schema.js": "46f56efc8d0bd3363fc3416cbc773f141b10b0ff",
   "test/api.test.js": "f7e8e8eb137cbee47b9d0657d57b0f8784980498",
-  "vercel.json": "f6540061f0ae9750befd18a3ac325af911ebb989",
+  "vercel.json": "6d806203621e1e5db6124e828ae05d0f3d41b7e2",
   "vite.config.js": "a5e277d3f66f26c91b51e17f049b1a7db9b3b227"
 }
