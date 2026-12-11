@@ -1,8 +1,9 @@
 {
   "version": 2,
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
   "functions": {
-    "api/health.js": {
-      "memory": 256
-    }
+    "api/index.js": { "memory": 512 },
+    "api/io.js": { "memory": 512 }
   }
 }

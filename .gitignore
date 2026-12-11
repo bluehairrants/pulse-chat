@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.env
+.env.local
+*.log
+pg-start.cjs
+dev-test.cjs
+.DS_Store
