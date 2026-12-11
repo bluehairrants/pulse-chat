@@ -6,11 +6,19 @@ import app from './server/app.js';
 import { getIO } from './server/io.js';
 
 const port = Number(process.env.PORT || 8787);
-const vite = await createViteServer({ server: { middlewareMode: true } });
+
+// Vite runs in middleware mode but still needs its HMR websocket. The proxy is
+// deliberately absent for API traffic: this server handles /api itself, so
+// forwarding it to another port would answer from the wrong process (or fail
+// with ECONNREFUSED whenever that port is not the one being used).
+const vite = await createViteServer({
+  server: { middlewareMode: true, hmr: { port: port + 1 } },
+  appType: 'spa',
+});
 
 const server = http.createServer(app);
 
-// Socket.IO speaks first; anything it does not claim falls through to Express.
+// Socket.IO speaks first; anything it does not claim falls through to Vite.
 server.on('request', (req, res) => {
   if (!req.url?.startsWith('/api/io/socket.io')) {
     vite.middlewares(req, res);
