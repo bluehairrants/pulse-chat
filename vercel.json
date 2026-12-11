@@ -2,7 +2,10 @@
   "version": 2,
   "buildCommand": "node fetch-src.cjs && npm run build",
   "outputDirectory": "dist",
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api?__path=/api/$1" }
+  ],
   "functions": {
-    "api/[...all].js": { "memory": 512 }
+    "api/index.js": { "memory": 512 }
   }
 }
