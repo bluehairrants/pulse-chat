@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "Pulse Chat — WhatsApp-like chat on Vercel with Postgres, Redis and Blob",
+  "description": "Pulse Chat \u2014 WhatsApp-like chat on Vercel with Postgres, Redis and Blob",
   "engines": {
     "node": "22.x"
   },
