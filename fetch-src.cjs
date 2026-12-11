@@ -12,7 +12,7 @@ const crypto = require('node:crypto');
 const https = require('node:https');
 
 const REPO = process.env.PULSE_REPO || 'bluehairrants/pulse-chat';
-const COMMIT = process.env.PULSE_COMMIT || 'a1320560151c92a149d6fdf6b4729ccfe695c61f';
+const COMMIT = process.env.PULSE_COMMIT || '381278c9537a25755a684bc5b885b7a0858b89d3';
 const BLOBS = require('./blobs.json'); // path -> git blob sha1
 
 // Files we transmit ourselves; the tarball copies of these are ignored.
