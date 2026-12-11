@@ -1,0 +1,9 @@
+{
+  "name": "pulse-chat",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Pulse Chat deployment workspace (application code not yet present)",
+  "scripts": {
+    "dev": "node -e \"console.log('No app yet: only /api/health is deployed.')\""
+  }
+}
